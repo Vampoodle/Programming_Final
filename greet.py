@@ -50,7 +50,7 @@ def check_name_validity(player_name: str) -> bool:
     # Remember the string method:
     # my_string.isalpha()
 
-    pass
+    return player_name.isalpha()
 
 
 def randomize_stats() -> dict[str, int]:
@@ -112,11 +112,10 @@ def display_stats(stats: dict[str, int]):
 
     print(WIZARD_STATS_MESSAGE)
 
-    for k,v in stats.items():
-        print(f"{k.title()}: {v}")
-   
-
-
+    print(f"Money: {stats['money']}")
+    print(f"Health: {stats['health']}")
+    print(f"Min Damage: {stats['min_damage']}")
+    print(f"Max Damage: {stats['max_damage']}")
 def wizard_reroll(player_name: str) -> dict[str, int]:
     """
     Allow the player to accept or reroll their starting statistics.
@@ -147,6 +146,8 @@ def wizard_reroll(player_name: str) -> dict[str, int]:
     """
     # The player begins with one letter for each character
     # in their name.
+       # The player begins with one letter for each character
+    # in their name.
     letters_remaining = len(player_name)
 
     # Generate the first set of stats.
@@ -172,7 +173,6 @@ def wizard_reroll(player_name: str) -> dict[str, int]:
         if choice == "1":
             return stats
 
-
         # Otherwise, the player chose to reroll.
         letters_remaining -= 1
 
@@ -186,8 +186,6 @@ def wizard_reroll(player_name: str) -> dict[str, int]:
 
         # Generate a new set of stats for the next loop.
         stats = randomize_stats()
-
-
 def initialize_player() -> Player:
     """
     Create and return the player's Player object.
@@ -209,17 +207,19 @@ def initialize_player() -> Player:
 
     # Ask for the player's name.
     player_name = input("")
+    # Ask for the player's name.
+    player_name = input(GREETING_MESSAGE)
 
     # Check whether the name is valid.
-    is_name_valid = ...
+    is_name_valid = check_name_validity(player_name)
 
     # Keep asking until a valid name is entered.
-    while ...:
-        player_name = ...
-        is_name_valid = ...
+    while not is_name_valid:
+        player_name = input(GREETING_REPEAT)
+        is_name_valid = check_name_validity(player_name)
 
     # Generate and accept the player's starting stats.
-        stats = wizard_reroll(player_name)
+    stats = wizard_reroll(player_name)
 
     # Create the Player object.
     #
@@ -228,11 +228,11 @@ def initialize_player() -> Player:
     # Use stats["health"] as the player's max_health.
     # Player automatically initializes current health to max_health.
     player = Player(
-        name= player_name,
+        name=player_name,
         money=stats["money"],
         max_health=stats["health"],
         min_damage=stats["min_damage"],
         max_damage=stats["max_damage"],
     )
 
-    return ...
+    return player
