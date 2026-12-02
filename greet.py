@@ -206,9 +206,8 @@ def initialize_player() -> Player:
     """
 
     # Ask for the player's name.
-    player_name = input("")
-    # Ask for the player's name.
     player_name = input(GREETING_MESSAGE)
+
 
     # Check whether the name is valid.
     is_name_valid = check_name_validity(player_name)
