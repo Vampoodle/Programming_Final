@@ -106,7 +106,7 @@ def chose_what_to_do(player: Player) -> str:
     # ~PLAYERNAME~
     #
     # Replace it with the player's actual name.
-    main_message = MAIN_SCREEN.replace("`PLAYERNAME~", player.name)
+    main_message = MAIN_SCREEN.replace("~PLAYERNAME~", player.name)
     #
     # HINT:
     # my_string.replace("old text", "new text")
