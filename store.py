@@ -126,64 +126,64 @@ def shop(player: Player):
             else:
                 print("You do not have enough gold.")
 
-    # ----------------------------------------------------
-    # CHOICE 4: CROWN OF THE THREE HANDS
-    # ----------------------------------------------------
-    elif player_store_choice == "4":
+        # ----------------------------------------------------
+        # CHOICE 4: CROWN OF THE THREE HANDS
+        # ----------------------------------------------------
+        elif player_store_choice == "4":
 
-        # Check whether the player already owns the crown.
-        if player.has_crown:
-            print("You already have the Crown of the Three Hands!")
+            # Check whether the player already owns the crown.
+            if player.has_crown:
+                print("You already have the Crown of the Three Hands!")
 
-        # Check whether the player can afford the crown.
-        elif player.money >= CROWN_PRICE:
+            # Check whether the player can afford the crown.
+            elif player.money >= CROWN_PRICE:
 
-            # Pay for the crown.
-            player.money -= CROWN_PRICE
+                # Pay for the crown.
+                player.money -= CROWN_PRICE
 
-            # The crown is the game's win condition.
-            player.has_crown = True
+                # The crown is the game's win condition.
+                player.has_crown = True
 
-            print("\nYou bought the Crown of the Three Hands!")
+                print("\nYou bought the Crown of the Three Hands!")
 
-            # Display the alternate victory dialogue.
-            print("\nMerchant:")
-            print("Ahh, the Crown of the Three Hands.")
-            print("It was discovered deep within the forest many years ago.")
-            print("Not much is known about its origins.")
+                # Display the alternate victory dialogue.
+                print("\nMerchant:")
+                print("Ahh, the Crown of the Three Hands.")
+                print("It was discovered deep within the forest many years ago.")
+                print("Not much is known about its origins.")
 
-            input("\nPress Enter to continue...")
+                input("\nPress Enter to continue...")
 
-            print("\nAs the merchant places the crown into your hands,")
-            print("it begins to radiate a mysterious golden light.")
-
-            print("\nThe ground trembles beneath your feet as the")
-            print("darkness surrounding Duskhaven begins to fade.")
-
-            print("\nFaint screams echo from deep within the forest")
-            print("before fading into silence.")
-
-            input("\nPress Enter to continue...")
-
-            print("\nMerchant:")
-            print("... All these years, we believed it")
-            print("to be nothing more than an ancient relic.")
-            print("It was a sacred totem all along.")
-
-            print("\nThe curse of Fallen Shadow has been lifted.")
-
-            print("\nOld Man:")
-            print("Perhaps it was no coincidence that you wandered")
-            print("into our village that night.")
-            print("Duskhaven will forever be grateful for what you've done.")
-
-            input("\nPress Enter to continue...")
-
-            # Exit the store and trigger the original victory screen.
-            still_shopping = False
-
-        else:
-            print("You do not have enough gold.")
+                print("\nAs the merchant places the crown into your hands,")
+                print("it begins to radiate a mysterious golden light.")
+    
+                print("\nThe ground trembles beneath your feet as the")
+                print("darkness surrounding Duskhaven begins to fade.")
+    
+                print("\nFaint screams echo from deep within the forest")
+                print("before fading into silence.")
+    
+                input("\nPress Enter to continue...")
+    
+                print("\nMerchant:")
+                print("... All these years, we believed it")
+                print("to be nothing more than an ancient relic.")
+                print("It was a sacred totem all along.")
+    
+                print("\nThe curse of Fallen Shadow has been lifted.")
+    
+                print("\nOld Man:")
+                print("Perhaps it was no coincidence that you wandered")
+                print("into our village that night.")
+                print("Duskhaven will forever be grateful for what you've done.")
+    
+                input("\nPress Enter to continue...")
+    
+                # Exit the store and trigger the original victory screen.
+                still_shopping = False
+    
+            else:
+                print("You do not have enough gold.")
 
         # ----------------------------------------------------
         # CHOICE 5: LEAVE
