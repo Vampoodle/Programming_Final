@@ -17,7 +17,21 @@ from text import (
 )
 from constants import RPS_MAP
 
+# Combat moves for each player class.
+PLAYER_MOVES = {
+    "Mage": ["Fireball", "Ice Barrier", "Lightning Strike"],
+    "Fighter": ["Heavy Punch", "Guard", "Quick Kick"],
+    "Swordsman": ["Heavy Slash", "Parry", "Quick Thrust"],
+    "Archer": ["Power Shot", "Evasive Roll", "Quick Shot"]
+}
 
+# Combat moves for each enemy rank.
+ENEMY_MOVES = {
+    "C": ["Club Smash", "Dodge", "Dagger Strike"],
+    "B": ["Enchanted Arrow", "Evasion", "Swift Blade"],
+    "A": ["Crushing Blow", "Iron Guard", "Shoulder Charge"],
+    "S": ["Shadow Cleave", "Ominous Mist", "Quiver Dance"]
+}
 #######################################################
 # HELPERS
 #######################################################
@@ -134,15 +148,15 @@ def determine_rps_winner(
         note we are returning integers not strings.
     """
 
-       # RPS_MAP converts the numbers 1, 2, and 3
-    # into the words Rock, Paper, and Scissors.
-    player_choice_text = RPS_MAP[player_rps_choice]
-    enemy_choice_text = RPS_MAP[enemy_rps_choice]
+        # Map each choice to its combat type.
+    combat_types = {
+        1: "Power",
+        2: "Defense",
+        3: "Speed"
+    }
 
-    print()
-    print(f"You picked: {player_choice_text}")
-    print(f"They picked: {enemy_choice_text}")
-    print()
+    player_choice_text = combat_types[player_rps_choice]
+    enemy_choice_text = combat_types[enemy_rps_choice]
 
     # If both choices are the same, it is a draw.
     if player_rps_choice == enemy_rps_choice:
@@ -263,7 +277,16 @@ def rps(player: Player, enemy: Enemy) -> int:
     """
 
        # Ask the player to choose Rock, Paper, or Scissors.
-    player_rps_choice = input(RPS_MESSAGE)
+       # Get the moves for the player's assigned class.
+    moves = PLAYER_MOVES[player.player_class]
+
+    # Display the available combat moves.
+    print("\nChoose your move:")
+    print(f'Enter "1" for {moves[0]} (Power)')
+    print(f'Enter "2" for {moves[1]} (Defense)')
+    print(f'Enter "3" for {moves[2]} (Speed)')
+
+    player_rps_choice = input("Your choice: ")
 
     # Validate the player's choice.
     while player_rps_choice not in VALID_RPS_CHOICES:
@@ -276,6 +299,13 @@ def rps(player: Player, enemy: Enemy) -> int:
     # Ask the Enemy object to generate its RPS choice.
     # HINT: Look at the Enemy methods in game_utils.py.
     enemy_rps_choice = enemy.rps_choice()
+        
+        # Get the moves for the enemy's rank.
+    enemy_moves = ENEMY_MOVES[enemy.rank]
+
+    # Display the moves selected by both combatants.
+    print(f"\nYou used {moves[player_rps_choice - 1]}!")
+    print(f"{enemy.name} used {enemy_moves[enemy_rps_choice - 1]}!")
 
     # Determine who won the round.
     rps_outcome = determine_rps_winner(player_rps_choice, enemy_rps_choice)
@@ -317,16 +347,8 @@ def defeat():
 def victory(player: Player, enemy: Enemy):
     """
     Handle the player winning the battle.
-
-    The function should:
-    1. Display a message identifying the defeated enemy.
-    2. Generate a random gold reward from 5 through 10.
-    3. Display the amount of gold earned.
-    4. Add the gold reward to the player's money.
-
-    Args:
-        player: The Player object representing the current player.
-        enemy: The defeated Enemy object.
+    Award gold based on the enemy's rank.
+    Defeating an S-Rank enemy awards the crown.
     """
 
     print()
@@ -334,8 +356,20 @@ def victory(player: Player, enemy: Enemy):
     # Display the defeated enemy's name.
     print(f"You defeated {enemy.name}!")
 
-    # Generate a random reward from 5 through 10 gold.
-    gold = random.randint(5, 10)
+    # Determine the gold reward based on enemy rank.
+    if enemy.rank == "C":
+        gold = random.randint(5, 10)
+
+    elif enemy.rank == "B":
+        gold = random.randint(10, 20)
+
+    elif enemy.rank == "A":
+        gold = random.randint(15, 30)
+
+    else:
+        gold = 100
+        player.has_crown = True
+        print("You obtained the Crown of the Three Hands!")
 
     print(f"You earned {gold} gold!")
 
@@ -374,12 +408,33 @@ def battle(player: Player):
     """
 
      # Create the enemy for this battle.
-    enemy = Enemy(
-        name="Clarg'ar",
-        health=6,
-        min_damage=1,
-        max_damage=3
-    )
+       # Randomly select an enemy rank.
+    if player.max_health >= 30:
+        rank = random.choices(
+            ["C", "B", "A", "S"],
+            weights=[45, 30, 15, 10]
+        )[0]
+    else:
+        rank = random.choices(
+            ["C", "B", "A"],
+            weights=[50, 35, 15]
+        )[0]
+
+    # Create an enemy based on the selected rank.
+    if rank == "C":
+        enemy = Enemy("C-Rank Goblin", 6, 1, 3)
+
+    elif rank == "B":
+        enemy = Enemy("B-Rank Elf", 12, 2, 6)
+
+    elif rank == "A":
+        enemy = Enemy("A-Rank Brute", 18, 3, 9)
+
+    else:
+        enemy = Enemy("S-Rank Knight of Fallen Shadow", 30, 10, 30)
+
+    # Store the enemy's rank.
+    enemy.rank = rank
 
     # Ask the player whether they want to fight or run.
     fight_run_choice = fight_or_run(player, enemy)
