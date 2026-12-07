@@ -232,6 +232,15 @@ def initialize_player() -> Player:
         max_health=stats["health"],
         min_damage=stats["min_damage"],
         max_damage=stats["max_damage"],
+
+        
     )
+
+        # Randomly assign the player a class.
+    player_classes = ["Mage", "Fighter", "Swordsman", "Archer"]
+    player.player_class = random.choice(player_classes)
+
+    # Display the player's assigned class.
+    print(f"\nYou have been assigned the {player.player_class} class!")
 
     return player
