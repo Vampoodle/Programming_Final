@@ -23,18 +23,35 @@ from constants import (
 
 def shop(player: Player):
    
-
+        # Update the displayed store item names.
+    store_message = STORE_MESSAGE.replace(
+        "Weighted Rock", "Serum of Strength"
+    ).replace(
+        "Paper Armor", "Elixir of Life"
+    ).replace(
+        "Sharpened Scissors", "Potion of Might"
+    )
+    
+    # Update the item names in the invalid-choice menu.
+    store_repeat_message = STORE_REPEAT_MESSAGE.replace(
+        "Weighted Rock", "Serum of Strength"
+    ).replace(
+        "Paper Armor", "Elixir of Life"
+    ).replace(
+        "Sharpened Scissors", "Potion of Might"
+    )
+        
     still_shopping = True
 
     while still_shopping:
 
         # Ask the player what they would like to buy.
-        print(STORE_MESSAGE)
+        print(store_message)
         player_store_choice = input("What would you like to buy? ")
 
         # Validate the player's choice.
         while player_store_choice not in VALID_STORE_CHOICES:
-            print(STORE_REPEAT_MESSAGE)
+            print(store_repeat_message)
             player_store_choice = input("What would you like to buy? ")
 
         # ----------------------------------------------------
@@ -43,7 +60,7 @@ def shop(player: Player):
         if player_store_choice == "1":
 
             if player.has_weighted_rock:
-                print("You already own a Weighted Rock!")
+                print("You already own a Serum of Strength!")
 
             elif player.money >= ROCK_PRICE:
 
@@ -51,7 +68,7 @@ def shop(player: Player):
                 player.has_weighted_rock = True
                 player.min_damage += ROCK_MIN_DAMAGE_BONUS
 
-                print("You bought a Weighted Rock!")
+                print("You bought a Serum of Strength!")
 
                 print(
                     f"Your minimum damage has increased to "
@@ -66,7 +83,7 @@ def shop(player: Player):
         elif player_store_choice == "2":
 
             if player.has_paper_armor:
-                print("You already own Paper Armor!")
+                print("You already own the Elixer of Life!")
 
             elif player.money >= PAPER_PRICE:
                 # Pay for the item.
@@ -77,7 +94,7 @@ def shop(player: Player):
                 player.max_health += PAPER_MAX_HEALTH_BONUS
 
                 
-                print("You bought Paper Armor!")
+                print("You bought the Elixer of Life!")
                 print(
                     f"Your max health has increased to "
                     f"{player.max_health}."
@@ -92,7 +109,7 @@ def shop(player: Player):
         elif player_store_choice == "3":
 
             if player.has_sharpened_scissors:
-                print("You already own Sharpened Scissors!")
+                print("You already own a Potion of Might!")
 
             elif player.money >= SCISSORS_PRICE:
                 player.money -= SCISSORS_PRICE
@@ -100,7 +117,7 @@ def shop(player: Player):
                 player.max_damage += SCISSORS_MAX_DAMAGE_BONUS
 
 
-                print("You bought Sharpened Scissors!")
+                print("You bought a Potion of Might!")
                 print(
                     f"Your maximum damage has increased to "
                     f"{player.max_damage}."
@@ -109,36 +126,64 @@ def shop(player: Player):
             else:
                 print("You do not have enough gold.")
 
-        # ----------------------------------------------------
-        # CHOICE 4: CROWN OF THE THREE HANDS
-        # ----------------------------------------------------
-        elif player_store_choice == "4":
+    # ----------------------------------------------------
+    # CHOICE 4: CROWN OF THE THREE HANDS
+    # ----------------------------------------------------
+    elif player_store_choice == "4":
 
-            # Check whether the player already owns the crown.
-            if player.has_crown:
-                print("You already have the Crown of the Three Hands!")
+        # Check whether the player already owns the crown.
+        if player.has_crown:
+            print("You already have the Crown of the Three Hands!")
 
-            # Otherwise, check whether the player can afford it.
-            elif player.money >= CROWN_PRICE:
+        # Check whether the player can afford the crown.
+        elif player.money >= CROWN_PRICE:
 
-                # Pay for the crown.
-                player.money -= CROWN_PRICE
+            # Pay for the crown.
+            player.money -= CROWN_PRICE
 
-                # The crown is the game's win condition.
-                player.has_crown = True
+            # The crown is the game's win condition.
+            player.has_crown = True
 
-                print("You bought the Crown of the Three Hands!")
-                print(
-                    "You now possess the legendary prize of "
-                    "Rock, Paper, Scissors!"
-                )
+            print("\nYou bought the Crown of the Three Hands!")
 
-                # Leave the store immediately after purchasing it.
-                # We do this because it is the win condition of our game.
-                still_shopping = False
+            # Display the alternate victory dialogue.
+            print("\nMerchant:")
+            print("Ahh, the Crown of the Three Hands.")
+            print("It was discovered deep within the forest many years ago.")
+            print("Not much is known about its origins.")
 
-            else:
-                print("You do not have enough gold.")
+            input("\nPress Enter to continue...")
+
+            print("\nAs the merchant places the crown into your hands,")
+            print("it begins to radiate a mysterious golden light.")
+
+            print("\nThe ground trembles beneath your feet as the")
+            print("darkness surrounding Duskhaven begins to fade.")
+
+            print("\nFaint screams echo from deep within the forest")
+            print("before fading into silence.")
+
+            input("\nPress Enter to continue...")
+
+            print("\nMerchant:")
+            print("... All these years, we believed it")
+            print("to be nothing more than an ancient relic.")
+            print("It was a sacred totem all along.")
+
+            print("\nThe curse of Fallen Shadow has been lifted.")
+
+            print("\nOld Man:")
+            print("Perhaps it was no coincidence that you wandered")
+            print("into our village that night.")
+            print("Duskhaven will forever be grateful for what you've done.")
+
+            input("\nPress Enter to continue...")
+
+            # Exit the store and trigger the original victory screen.
+            still_shopping = False
+
+        else:
+            print("You do not have enough gold.")
 
         # ----------------------------------------------------
         # CHOICE 5: LEAVE
