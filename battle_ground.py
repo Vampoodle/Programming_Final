@@ -367,14 +367,41 @@ def victory(player: Player, enemy: Enemy):
         gold = random.randint(15, 30)
 
     else:
+        # Display the Knight's defeat dialogue.
+        print("\nThe Knight of Fallen Shadow falls to his knees,")
+        print("his blade slipping from his grasp.")
+        print("A sinister laugh echoes from beneath his helmet.")
+
+        print("\nKnight of Fallen Shadow:")
+        print("Foolish mortal...")
+        print("You believe you have conquered the darkness?")
+        print("Even as my body turns to ash, the shadows shall remain.")
+        print("And when the light of this world fades...")
+        print("I shall rise once more.")
+
+        print("\nHis armor crumbles into ashes as an ominous")
+        print("mist slowly dissipates into the forest.")
+
         gold = 100
         player.has_crown = True
-        print("You obtained the Crown of the Three Hands!")
+        print("\nYou obtained the Crown of the Three Hands!")
 
     print(f"You earned {gold} gold!")
 
     # Add the reward to the player's money.
     player.money += gold
+
+        # Display the final dialogue after defeating the Knight.
+    if enemy.rank == "S":
+        print("\nYou return to the village of Duskhaven.")
+        print("The old man approaches you with a smile.")
+
+        print("\nOld Man:")
+        print("When you first arrived, I saw nothing more than a lost traveler.")
+        print("Yet here you stand as the protector of our village.")
+        print("Duskhaven will forever be grateful for what you've done.")
+
+    
 
 
 #######################################################
@@ -431,13 +458,33 @@ def battle(player: Player):
         enemy = Enemy("A-Rank Brute", 18, 3, 9)
 
     else:
+        print("\nThe forest grows silent as a dark mist surrounds you.")
+        print("From within the shadows, a towering knight clad in black")
+        print("armor emerges, slowly drawing his blade.")
+
+        print("\nKnight of Fallen Shadow:")
+        print("For centuries, I have rested undisturbed.")
+        print("Yet your actions have awakened me from my slumber.")
+        print("For this, I cannot allow you to leave these woods alive.")
+
+        input("\nPress Enter to continue...")
+
         enemy = Enemy("S-Rank Knight of Fallen Shadow", 30, 10, 30)
 
     # Store the enemy's rank.
     enemy.rank = rank
-
     # Ask the player whether they want to fight or run.
     fight_run_choice = fight_or_run(player, enemy)
+
+    # The player cannot escape an S-Rank encounter.
+    if enemy.rank == "S" and fight_run_choice == "2":
+        print("\nYou attempt to flee, but a dark mist blocks your path.")
+        print('Knight: "How Foolish! YOU CANNOT ESCAPE FROM ME!"')
+        print("YOUR FATE IS ALREADY SEALED!")
+
+        input("\nPress Enter to continue...")
+
+        fight_run_choice = "1"
 
     # Start by assuming that the fight is still going
     # and that there is no winner yet.
