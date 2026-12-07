@@ -40,7 +40,9 @@ def display_stats(player: Player):
     Args:
         player: The Player object representing the current player.
     """
-
+    # Display the player's name and assigned class.
+    print(f"Name:       {player.name}")
+    print(f"Class:      {player.player_class}")
     # Display the player's current stats.
     # HINT: Look at the attributes available in the Player class.
     print(f"Money:      {player.money}")
@@ -59,13 +61,13 @@ def display_stats(player: Player):
         # If the player owns it, display its name.
 
         if player.has_weighted_rock:
-            print("- Weighted Rock")
+            print("- Serum of Strength")
 
         if player.has_paper_armor:
-            print("- Paper Armor")
+            print("- Elixer of Life")
 
         if player.has_sharpened_scissors:
-            print("- Sharpened Scissors")
+            print("- Potion of Might")
 
         if player.has_crown:
             print("- Crown of the Three Hands")
