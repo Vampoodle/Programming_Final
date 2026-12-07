@@ -110,7 +110,7 @@ def display_stats(stats: dict[str, int]):
     # Dictionary values can be accessed like:
     # stats["money"]
 
-    print(WIZARD_STATS_MESSAGE)
+    print("\nThe old man reveals the power of your blessing:")
 
     print(f"Money: {stats['money']}")
     print(f"Health: {stats['health']}")
@@ -150,6 +150,12 @@ def wizard_reroll(player_name: str) -> dict[str, int]:
     # in their name.
     letters_remaining = len(player_name)
 
+        # Introduce the blessing and curse system.
+    print("\nOld Man: I can bestow a blessing upon you")
+    print("to awaken your hidden potential.")
+    print("But be warned, traveler.")
+    print("Those who seek too much power may find themselves cursed instead.")
+
     # Generate the first set of stats.
     stats = randomize_stats()
 
@@ -160,32 +166,52 @@ def wizard_reroll(player_name: str) -> dict[str, int]:
         # Display the current stats.
         display_stats(stats)
 
-        print(f"\nLetters remaining: {letters_remaining}")
+        print(f"\nBlessings remaining: {letters_remaining}")
 
-        # Ask the player whether they want to keep or reroll.
-        choice = input(WIZARD_CHOICE_MESSAGE)
+        # Ask the player whether to accept or receive another blessing.
+        print('\nEnter "1" to accept your current blessing.')
+        print('Enter "2" to receive another blessing.')
+
+        choice = input("Your choice: ")
 
         # Validate the player's choice.
         while choice not in VALID_WIZARD_CHOICES:
-            choice = input(WIZARD_REPEAT_MESSAGE)
-
+            choice = input('Please enter "1" or "2": ')
         # Choice "1" means keep the current stats.
         if choice == "1":
             return stats
 
-        # Otherwise, the player chose to reroll.
+            # Warn the player before their final blessing.
+        if letters_remaining == 1:
+            print("\nOld Man: I must warn you, traveler.")
+            print("Another blessing may come at a terrible cost.")
+            print("Are you certain?")
+
+            confirm = input('Enter "1" to stop or "2" to continue: ')
+
+            while confirm not in VALID_WIZARD_CHOICES:
+                confirm = input('Please enter "1" or "2": ')
+
+            if confirm == "1":
+                return stats
+
+        # Consume one remaining blessing.
         letters_remaining -= 1
 
-        print(WIZARD_REROLL_MESSAGE)
-
-        # If no letters remain, the game ends.
+        # If no blessings remain, the curse activates.
         if letters_remaining <= 0:
-            print(WIZARD_GAME_OVER_MESSAGE)
+            print("\nThe blessing turns into a curse.")
+            print("A dark energy consumes your body as your strength fades.")
+            print("Your journey ends before it could truly begin.")
+            print("\nGAME OVER")
+
             input("Press Enter to exit...")
             sys.exit()
 
-        # Generate a new set of stats for the next loop.
+        # Generate new stats through another blessing.
+        print("\nThe old man bestows another blessing upon you.")
         stats = randomize_stats()
+
 def initialize_player() -> Player:
     """
     Create and return the player's Player object.
@@ -206,7 +232,19 @@ def initialize_player() -> Player:
     """
 
     # Ask for the player's name.
-    player_name = input(GREETING_MESSAGE)
+       # Introduce the traveler to Duskhaven.
+    print("\nAs night falls, the forest grows dimmer.")
+    print("Having lost your way, you wander through the darkness")
+    print("until you notice a faint light growing closer.")
+    print("As you approach, an elderly man greets you.")
+
+    print("\nOld Man: Good evening, traveler.")
+    print("It's dangerous to wander these woods alone after nightfall.")
+    print("Come, you can rest here in our village.")
+
+    print("\nOld Man: Before we go any further, may I ask your name?")
+
+    player_name = input("\nEnter your name: ")
 
 
     # Check whether the name is valid.
@@ -216,6 +254,9 @@ def initialize_player() -> Player:
     while not is_name_valid:
         player_name = input(GREETING_REPEAT)
         is_name_valid = check_name_validity(player_name)
+
+            # Welcome the player to the village.
+    print(f"\nOld Man: Ahh, welcome to the village of Duskhaven, {player_name}.")
 
     # Generate and accept the player's starting stats.
     stats = wizard_reroll(player_name)
@@ -241,6 +282,7 @@ def initialize_player() -> Player:
     player.player_class = random.choice(player_classes)
 
     # Display the player's assigned class.
-    print(f"\nYou have been assigned the {player.player_class} class!")
+    print(f"\nOld Man: And I see you're a {player.player_class}.")
+    print("We don't get many of your kind around here.")
 
     return player
