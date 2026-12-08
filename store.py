@@ -45,6 +45,15 @@ def shop(player: Player):
 
     while still_shopping:
 
+
+        # Display the player's current information.
+        print(f"\nName:       {player.name}")
+        print(f"Class:      {player.player_class}")
+        print(f"Money:      {player.money}")
+        print(f"Health:     {player.health}/{player.max_health}")
+        print(f"Min Damage: {player.min_damage}")
+        print(f"Max Damage: {player.max_damage}")
+    
         # Ask the player what they would like to buy.
         print(store_message)
         player_store_choice = input("What would you like to buy? ")
