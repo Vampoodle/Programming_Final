@@ -30,7 +30,7 @@ def shop(player: Player):
         "Paper Armor", "Elixir of Life"
     ).replace(
         "Sharpened Scissors", "Potion of Might"
-    )
+    ).replace(        "Rock, Paper, Scissors Emporium", "Duskhaven Emporium"    )
     
     # Update the item names in the invalid-choice menu.
     store_repeat_message = STORE_REPEAT_MESSAGE.replace(
