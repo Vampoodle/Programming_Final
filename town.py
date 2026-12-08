@@ -64,7 +64,7 @@ def display_stats(player: Player):
             print("- Serum of Strength")
 
         if player.has_paper_armor:
-            print("- Elixer of Life")
+            print("- Elixir of Life")
 
         if player.has_sharpened_scissors:
             print("- Potion of Might")
